@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 SOLO HELL: 지옥도 연애 서바이벌 (시즌4 에디션)</title>
+    <style>
+        :root {
+            --primary: #ff3838;
+            --secondary: #ff9f43;
+            --bg: #050505;
+            --card-bg: #141414;
+            --text: #ffffff;
+            --text-sub: #888888;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 450px;
+            padding: 15px;
+            box-sizing: border-box;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: 28px;
+            padding: 30px 20px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.9);
+            text-align: center;
+            border: 1px solid #222;
+        }
+
+        h1 {
+            font-size: 2rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, #fff, #ff3838);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+            letter-spacing: -1px;
+        }
+
+        .subtitle {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 30px;
+            line-height: 1.5;
+        }
+
+        .btn-main {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 16px 32px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            width: 100%;
+            box-shadow: 0 6px 20px rgba(255, 56, 56, 0.4);
+            transition: all 0.2s;
+        }
+
+        .btn-main:active { transform: scale(0.97); }
+        .hidden { display: none !important; }
+
+        .gender-container {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        .btn-gender {
+            flex: 1;
+            background-color: #1a1a1a;
+            border: 2px solid #333;
+            color: white;
+            padding: 35px 10px;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        .btn-gender:hover {
+            border-color: var(--primary);
+            background-color: #222;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 4px;
+            background-color: #222;
+            border-radius: 2px;
+            margin-bottom: 15px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.3s ease;
+        }
+
+        .stage-badge {
+            display: inline-block;
+            background-color: #2a2a2a;
+            color: var(--secondary);
+            font-size: 0.8rem;
+            font-weight: bold;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-bottom: 15px;
+        }
+
+        .question-title {
+            font-size: 1.2rem;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-bottom: 25px;
+            word-break: keep-all;
+        }
+
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .option-wrapper {
+            display: flex;
+            flex-direction: column;
+            cursor: pointer;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid #252525;
+            background-color: #1a1a1a;
+            transition: all 0.2s;
+        }
+
+        .option-wrapper:hover, .option-wrapper:active {
+            border-color: var(--primary);
+            background-color: #222;
+        }
+
+        .option-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+        }
+
+        .btn-option {
+            background: none;
+            color: var(--text);
+            border: none;
+            padding: 15px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            line-height: 1.5;
+            text-align: left;
+            cursor: pointer;
+            word-break: keep-all;
+        }
+
+        .mbti-tag {
+            font-size: 4rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, var(--secondary), #fff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-top: 10px;
+        }
+
+        .result-title {
+            font-size: 1.4rem;
+            font-weight: 800;
+            margin-bottom: 25px;
+            color: var(--primary);
+        }
+
+        .info-box {
+            background-color: #181818;
+            border-radius: 16px;
+            padding: 20px;
+            text-align: left;
+            margin-bottom: 16px;
+            border: 1px solid #252525;
+        }
+
+        .info-box h3 {
+            margin: 0 0 8px 0;
+            font-size: 1rem;
+            color: var(--secondary);
+        }
+
+        .info-box p {
+            margin: 0;
+            color: #d0d0d0;
+            font-size: 0.95rem;
+            line-height: 1.6;
+            word-break: keep-all;
+        }
+
+        .cast-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 10px;
+        }
+        .cast-card {
+            width: 60%;
+            background-color: #1a1a1a;
+            border: 1px solid #252525;
+            border-radius: 16px;
+            overflow: hidden;
+            text-align: center;
+        }
+        .cast-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .cast-name {
+            font-size: 1rem;
+            font-weight: bold;
+            padding: 12px 5px;
+            color: #fff;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="view-start" class="card">
+        <h1>🔥 SOLO HELL<br>지옥도 연애 서바이벌</h1>
+        <p class="subtitle">지옥도 입장 전, 당신의 성별을 선택하세요.</p>
+        <div class="gender-container">
+            <button class="btn-gender" onclick="selectGender('여성')">👩 여성 출연자</button>
+            <button class="btn-gender" onclick="selectGender('남성')">👨 남성 출연자</button>
+        </div>
+    </div>
+
+    <div id="view-quiz" class="card hidden">
+        <div class="progress-container">
+            <div id="bar" class="progress-bar"></div>
+        </div>
+        <div id="stage-badge" class="stage-badge">입장 직전</div>
+        <div id="question-text" class="question-title">상황 로딩 중...</div>
+        <div class="options-list">
+            <div class="option-wrapper" onclick="next(1)">
+                <img id="img-a" class="option-img" src="" alt="시네마틱 이미지">
+                <button class="btn-option" id="opt-a">선택지 A</button>
+            </div>
+            <div class="option-wrapper" onclick="next(2)">
+                <img id="img-b" class="option-img" src="" alt="시네마틱 이미지">
+                <button class="btn-option" id="opt-b">선택지 B</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="view-result" class="card hidden">
+        <p style="color: var(--text-sub); margin:0; font-weight:700; font-size:0.85rem;">YOUR ROMANCE TYPE</p>
+        <div id="res-mbti" class="mbti-tag">ENFP</div>
+        <div id="res-title" class="result-title">유형 타이틀</div>
+        
+        <div class="info-box">
+            <h3>✨ 지옥도 속 나의 플레이 스타일</h3>
+            <p id="res-features">특징</p>
+        </div>
+
+        <div class="info-box">
+            <h3>⚠️ 최종 선택을 위해 조심할 점</h3>
+            <p id="res-improve">보완점</p>
+        </div>
+
+        <div class="info-box">
+            <h3>🔥 나와 싱크로율 100% 솔로지옥 4 출연자</h3>
+            <div class="cast-container">
+                <div class="cast-card">
+                    <img id="cast-img-1" class="cast-img" src="" alt="출연자">
+                    <div id="cast-name-1" class="cast-name">출연자 이름</div>
+                </div>
+            </div>
+        </div>
+
+        <button class="btn-main" onclick="resetTest()">지옥도 재입장하기</button>
+    </div>
+</div>
+
+<script>
+    let userGender = "여성"; 
+    let step = 0;
+    let score = { E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0 };
+
+    const database = [
+        { stage: "입장 직전 (1/20)", q: "지옥도 사전 인터뷰 30분 전, 첫인상을 장악하기 위한 나의 패션과 마음가짐 세팅은?", a1: "누구보다 화려하고 핫한 아우라! 룩북에 맞춰 당당하게 시선을 즐길 준비를 마쳤다.", a2: "과하게 꾸미기보단 내추럴하고 고급스럽게. 은은한 매력으로 스며들게 세팅한다.", img1: "https://images.unsplash.com/photo-1533488765986-dfa2a9939acd?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1506157786151-b8491531f063?w=500&auto=format&fit=crop&q=80", type: "EI" },
+        { stage: "입장 직전 (2/20)", q: "지옥도 캐리어 백을 쌀 때 옷을 고르는 나의 스타일은?", a1: "아침 요리 룩, 해변 룩, 밤 파티 룩까지 날짜와 시간대별로 찰떡같은 풀착장을 철저히 플래닝한다.", a2: "가서 그날 날씨나 기분, 다른 이성들 분위기 봐서 내 느낌대로 즉흥적으로 레이어드한다.", img1: "https://images.unsplash.com/photo-1522335789203-aabd1fc54bc9?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1540518614846-7eded433c457?w=500&auto=format&fit=crop&q=80", type: "JP" },
+        { stage: "입장 직전 (3/20)", q: "지옥도로 향하는 헬기나 배 안, 펼쳐진 끝없는 바다를 보며 드는 생각은?", a1: "만약 내 맘에 쏙 드는 사람이 아무도 없으면 어쩌지? 온갖 시나리오와 스토리를 혼자 상상해본다.", a2: "바람 엄청 부네 머리 망가지겠다. 모래사장 뜨거울 텐데 내리면 일단 물부터 마셔야지.", img1: "https://images.unsplash.com/photo-1500835556837-99ac94a94552?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500&auto=format&fit=crop&q=80", type: "SN" },
+        { stage: "지옥도 입성 (4/20)", q: "하얀 모래사장에 내려 처음으로 모든 이성 출연자들과 대면했을 때 나의 행동은?", a1: "어색함 타파! 눈 마주치면 생글생글 웃으면서 먼저 가벼운 질문을 던져 아이스브레이킹한다.", a2: "조용히 아우라를 풍기며 일단 전체적인 흐름과 상대방들의 표정을 유심히 탐색한다.", img1: "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=500&auto=format&fit=crop&q=80", type: "EI" },
+        { stage: "호감 상대 탐색 (5/20)", q: "딱 내 이상형인 유독 매력적인 출연자를 발견했다! 그를 향한 내 시선은?", a1: "다른 이성이 보든 말든 대놓고 쳐다보고, 그 사람 옆자리나 동선 근처에 은근슬쩍 안착한다.", a2: "대놓고 보면 부끄러우니까 관심 없는 척 다른 사람을 보다가, 찰나의 순간에 훔쳐본다.", img1: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1513151233558-d860c5398176?w=500&auto=format&fit=crop&q=80", type: "EI" },
+        { stage: "첫 1:1 대화 (6/20)", q: "지옥도 공동 식수대에서 물을 뜨다가 마침 그 호감 상대와 둘만 남았다. 내가 건넬 말은?", a1: "\"몇 살 같아 보여요?\", \"주로 어디 자주 가세요?\" 처럼 확실하고 현실적인 공통점 찾기 대화.", a2: "\"여기 섬 은근히 무드 있죠?\", \"우리 전생에 섬에서 만났나?\" 같은 텐션 높은 티키타카 플러팅.", img1: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1469474968028-56623f02e42e?w=500&auto=format&fit=crop&q=80", type: "SN" },
+        { stage: "첫 투표 전야 (7/20)", q: "첫인상 호감 이성에게 마음을 담은 익명의 쪽지를 넣어야 한다. 내 문구 작성 스타일은?", a1: "\"오늘 저녁 준비할 때 뒤에서 매너 있게 챙겨주시는 모습 보고 심쿵했어요.\" 구체적 팩트 폭격.", a2: "\"지옥도 파도 소리가 유독 좋네요. 내일은 오늘보다 더 재밌어질 것 같아요.\" 은유적인 감성 무드.", img1: "https://images.unsplash.com/photo-1512486130939-2c4f79935e4f?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1455390582262-044cdead277a?w=500&auto=format&fit=crop&q=80", type: "SN" },
+        { stage: "천국도 데이트 (8/20)", q: "첫 매칭에 성공해 꿈에 그리던 최고급 호텔 '천국도 룸'에 문을 열고 들어섰을 때 나는?", a1: "와 대박 미쳤다! 소리 지르며 침대에 눕고 웰컴 샴페인 바로 뜯으며 텐션을 최고조로 올린다.", a2: "우와 좋긴 진짜 좋네. 어메니티나 룸 서비스 메뉴 슬쩍 확인하며 편안한 환경을 차분히 즐긴다.", img1: "https://images.unsplash.com/photo-1566073771259-6a8506099945?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1540555700478-4be289fbecef?w=500&auto=format&fit=crop&q=80", type: "SN" },
+        { stage: "천국도 심야 대화 (9/20)", q: "호텔 침대 끝에 마주 앉아 와인을 마시던 도중, 상대방이 눈을 마주치며 \"사실 나 첫날부터 너밖에 안 보였어\"라고 훅 직진해온다. 나의 반응은?", a1: "\"진짜? 나 감동받았어...\" 상대방의 눈빛과 감정선에 100% 동화되어 설레는 무드를 마음껏 즐긴다.", a2: "'이 타이밍에 이런 타이틀을 던진다고?' 설레면서도, 상대의 진심인지 방송용 멘트인지 순간 이성적으로 파악해본다.", img1: "https://images.unsplash.com/photo-1519741497674-611481863552?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=500&auto=format&fit=crop&q=80", type: "TF" },
+        { stage: "천국도 풀빌라 (10/20)", q: "밤늦게 단둘이 프라이빗 야외 수영장에 들어갔다. 로맨틱한 기류 속 내가 플러팅하는 법은?", a1: "물 첨벙거리며 장난치고 백허그 유도하는 등 자연스럽고 아찔한 스킨십으로 분위기 리드.", a2: "은은한 조명 아래 물속에서 조용히 눈 맞추며 낮아진 목소리로 밀도 깊은 눈빛 대화 꽂기.", img1: "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1470225620780-dba8ba36b745?w=500&auto=format&fit=crop&q=80", type: "EI" },
+        { stage: "천국도의 아침 (11/20)", q: "지옥도로 복귀하기 직전 천국도의 아침, 호텔 체크아웃 시간 전 내 행동은?", a1: "체크아웃이 11시니까 최소 10시엔 무조건 알람 맞춰 인나서 씻고 갈 채비 세팅 칼같이 마침.", a2: "시간이 뭔 상관? 스위트룸 침대 너무 푹신해서 늦잠 자다가 호들갑 떨며 캐리어 대충 쑤셔 넣음.", img1: "https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1541480601022-2308c0f02487?w=500&auto=format&fit=crop&q=80", type: "JP" },
+        { stage: "메기 등장의 균열 (12/20)", q: "로딩", a1: "로딩", a2: "로딩", img1: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1516575150278-77136aed6920?w=500&auto=format&fit=crop&q=80", type: "EI" },
+        { stage: "메기의 선전포고 (13/20)", q: "로딩", a1: "로딩", a2: "로딩", img1: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?w=500&auto=format&fit=crop&q=80", type: "TF" },
+        { stage: "지옥도의 오해 (14/20)", q: "내 호감 상대를 메기한테 뺏겨서 다녀온 후, 그 사람이 미안한지 눈치 보며 날 피하는 것 같다. 내 대화 방식은?", a1: "\"메기랑 재밌었어? 마음 변했는지 솔직하게 말해줘.\" 돌직구로 팩트와 관계의 선을 명확히 정리한다.", a2: "\"나한테 미안해할 필요 없어, 네 감정이 제일 소중하지...\" 서운하지만 감정선을 먼저 다독여준다.", img1: "https://images.unsplash.com/photo-1484863137850-59afcfe05386?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1515003197210-e0cd71810b5f?w=500&auto=format&fit=crop&q=80", type: "TF" },
+        { stage: "천국도 쟁탈전 전야 (15/20)", q: "모든 판도를 뒤엎을 마지막 '천국도 행 티켓 쟁탈 게임' 공지가 떴다. 내가 짤 전략은?", a1: "누구 피지컬이 좋고 누구랑 연합을 먹어야 승산이 있을지 머릿속으로 정치질 동선 완벽 설계.", a2: "전략 짤 시간에 몸을 더 푼다. 승부는 무조건 깡다구와 기세다. 무조건 힘으로 찢는 마인드.", img1: "https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1517649763962-0c623066013b?w=500&auto=format&fit=crop&q=80", type: "JP" },
+        { stage: "치열한 모래사장 난투 (16/20)", q: "쟁탈전 도중 경쟁자가 살짝 반칙성 기술을 써서 내가 모래바닥에 고꾸라졌을 때 나의 속마음은?", a1: "욱하지만 냉정 유지. 게임 원칙이 우선이다. 일어서서 쟤 기술 무너뜨릴 헛점부터 파고든다.", a2: "와 비신사적인 거 보소... 다칠 뻔해서 너무 빡치고, 매너 없는 추태에 깊이 분노하고 서운하다.", img1: "https://images.unsplash.com/photo-1552674605-db6ffd4facb5?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?w=500&auto=format&fit=crop&q=80", type: "TF" },
+        { stage: "우승 티켓 획득 (17/20)", q: "진흙탕 싸움 끝에 마침내 우승해 천국도 티켓을 손에 쥐었다! 누구를 선택해 데려갈까?", a1: "고민할 가치도 없다. 첫인상부터 쭉 대화하고 마음 맞췄던 기존 내 호감 상대 정석 픽.", a2: "메기 때문에 흐름이 깨졌으니, 지금 나를 가장 긴장시키고 설레게 만드는 새로운 반전 인물 픽.", img1: "https://images.unsplash.com/photo-1520250497591-112f2f40a3f4?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1519671482749-fd09be7ccebf?w=500&auto=format&fit=crop&q=80", type: "JP" },
+        { stage: "최종 전야 모닥불 (18/20)", q: "지옥도에서의 마지막 밤, 타오르는 모닥불 앞에서 전 출연진이 모였을 때 내 심정은?", a1: "진짜 시원섭섭하다! 탈지옥하면 다 같이 폰 번호 교환하고 조만간 강남에서 술 한잔 마실 약속 잡음.", a2: "그간의 드라마 같던 내 연애 서사가 스쳐 지나감... 내일 고백의 감정과 여운에 깊이 침잠한다.", img1: "https://images.unsplash.com/photo-1533240332313-0db49b459ad6?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1504280390367-361c6d9f38f4?w=500&auto=format&fit=crop&q=80", type: "EI" },
+        { stage: "마지막 1:1 진심 고백 (19/20)", q: "최종 선택 1시간 전 마주 선 상대방, 나의 치명적인 멘트 스타일은?", a1: "\"천국도 룸에서 와인 마실 때 내 마음 다 정해졌었어. 밖에서도 매일 보고 싶어.\" 직진 팩트 멘트.", a2: "\"너 덕분에 뜨거운 지옥도가 나한텐 가장 아름다운 꿈같았어.\" 한 편의 드라마 같은 고백 멘트.", img1: "https://images.unsplash.com/photo-1518199266791-5375a83190b7?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?w=500&auto=format&fit=crop&q=80", type: "SN" },
+        { stage: "운명의 최종 매칭 (20/20)", q: "드디어 최종 선택의 날. 저 멀리 서 있는 내 호감 상대를 향해 모래사장을 걸어갈 때 드는 내 생각은?", a1: "까여도 플랜B 완료. 방송 분량 야무지게 뽑았고 쿨하게 멋진 엔딩 멘트 치고 집 갈 각 잰다.", a2: "우리의 서사와 약속을 믿는다. 서로의 진심이 안 통했으면 멘탈 부서질 것 같고 오직 상대 얼굴만 보임.", img1: "https://images.unsplash.com/photo-1474552226712-ac0f0961a954?w=500&auto=format&fit=crop&q=80", img2: "https://images.unsplash.com/photo-1523438885200-e635ba2c371e?w=500&auto=format&fit=crop&q=80", type: "TF" }
+    ];
+
+    const results = {
+        "ENFP": { title: "도파민 폭발 지옥도 주인공", features: "상대방과의 번뜩이는 스파크와 감정의 파도를 중요하게 생각합니다. 거침없는 플러팅으로 판을 흔드는 매혹적인 플레이어입니다.", improve: "메기의 강렬한 도발이나 순간적인 감정 기복에 휩쓸려 견고하게 다져온 찐 인연을 홧김에 날리고 급발진할 수 있으니 주의하세요.", cast1: "김민설 (시즌4 오피셜 ENFP)", img1: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&auto=format&fit=crop&q=80" },
+        "ENFJ": { title: "몰표 유발 만인의 연인", features: "다정하고 젠틀한 리더십으로 첫인상 몰표를 부르는 캐릭터입니다. 지옥도 안의 모든 이들의 관계를 조율하는 중심에 서 있습니다.", improve: "모두에게 매너 좋고 스윗하게 행동하려다 정작 내 정착지 이성에게 확신을 주지 못해 자칫 어장관리로 오해를 살 수 있습니다.", cast1: "정수 (시즌4 오피셜 ENFJ)", img1: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&auto=format&fit=crop&q=80" },
+        "INFP": { title: "새벽 감성 서사 올인 순애보", features: "여랫이 모인 쟁탈전보단 심야의 1:1 대화에서 가공할 만한 진가를 발휘합니다. 한 명에게 꽂히면 끝까지 직진하는 서사 제조기입니다.", improve: "호감 상대가 새로 등장한 메기와 아주 잠깐 말 섞는 것만 봐도 혼자 질투하고 상처받아 텐트 속 동굴로 숨어버릴 수 있습니다.", cast1: "지연 (시즌4 오피셜 INFP)", img1: "https://images.unsplash.com/photo-1517841905240-472988babdf9?w=400&auto=format&fit=crop&q=80" },
+        "INFJ": { title: "포커페이스 베일의 신비주의", features: "속마음을 쉽게 노출하지 않아 이성들의 애간장을 태우는 치명적인 타입입니다. 조용히 판을 읽다 결정적인 순간에 카운터를 날립니다.", improve: "철벽과 방어벽이 지나치게 견고해서 다가오려던 이성이 '나한테 아예 맘이 없나' 하고 천국도 동반 선택을 중도 포기할 위험이 있습니다.", cast1: "혜진 (시즌4 오피셜 INFJ)", img1: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&auto=format&fit=crop&q=80" },
+        "ENTP": { title: "플러팅 마스터 밀당 설계자", features: "재치 넘치는 티키타카와 지루할 틈 없는 입담으로 지옥도 전체를 쥐락펴락합니다. 뻔하지 않은 매력으로 이성의 호기심을 극대화합니다.", improve: "진지하게 돌직구 진심을 보여줘야 할 최종장 타이밍마저 특유의 장난 섞인 멘트로 넘기려다 진정성을 오해받을 수 있습니다.", cast1: "테오 (시즌4 오피셜 ENTP)", img1: "https://images.unsplash.com/photo-1560250097-0b93528c311a?w=400&auto=format&fit=crop&q=80" },
+        "ENTJ": { title: "최상위 포식자 직진 카리스마", features: "경쟁 연합이나 메기의 들이댐 따위 신경 쓰지 않고, 내 타겟이 정해지면 영리하고 과감하게 돌진해 쟁취하는 보스급 출연자입니다.", improve: "상대의 부드러운 감정선이나 서운함을 '비효율적인 징징거림'으로 취급해 다 잡은 로맨스를 순간 차갑게 파괴해버릴 우려가 있습니다.", cast1: "시안 (시즌4 오피셜 ENTJ)", img1: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?w=400&auto=format&fit=crop&q=80" },
+        "INTP": { title: "관조적 마이웨이 두뇌 플레이어", features: "치열한 삼각관계나 기 싸움의 늪에 빠져 감정을 소모하지 않으며, 한 발짝 떨어져 이판사판의 정치 구도를 관조하고 즐기는 매력입니다.", improve: "감정 리액션이 너무 기계 같아서 호감 상대가 '나한테 아무 감정이 없구나' 오해하고 다른 불타는 이성에게 떠나가기 쉽습니다.", cast1: "준서 (시즌4 오피셜 INTP)", img1: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?w=400&auto=format&fit=crop&q=80" },
+        "INTJ": { title: "지옥도 최종 전략 설계가", features: "감정 과잉으로 울고 짜는 일은 사치. 최종 선택과 럭셔리 천국도 동반 입성을 위해 완벽한 동선과 플랜을 설계하고 움직입니다.", improve: "로맨틱한 애교와 오글거리는 멘트에 취약해 썸을 타다가도 무뚝뚝하고 단호한 벽을 쳐서 상대방의 낭만을 와장창 파괴할 수 있습니다.", cast1: "태환 (시즌4 오피셜 INTJ)", img1: "https://images.unsplash.com/photo-1554151228-14d9def656e4?w=400&auto=format&fit=crop&q=80" }
+    };
+
+    function selectGender(gender) {
+        userGender = gender;
+        document.getElementById('view-start').classList.add('hidden');
+        document.getElementById('view-quiz').classList.remove('hidden');
+        
+        if(userGender === "남성") {
+            database[11].q = "역대급 비주얼의 메기남이 등장하자마자 내가 호감 갖고 있던 여자 출연자를 데리고 1:1 대화를 하러 가버렸다. 이때 나의 대처는?";
+            database[11].a1 = "뺏길 수 없다. 당장 둘 사이에 난입해 흐름을 끊고, 내 여자 출연자를 지키기 위해 판을 흔든다.";
+            database[11].a2 = "일단 멀리서 씁쓸하게 둘의 대화 무드를 살핀다. 둘이 잘 통하는지 눈치껏 간 본 후 나중에 기회를 노린다.";
+            
+            database[12].q = "새로 온 메기남이 나에게 다가와 '그쪽 양보해 줄 생각 없냐'며 남자 대 남자로 숨 막히는 도발을 던진다면?";
+            database[12].a1 = "\"마음은 뺏는 사람이 임자죠? 뺏어 보든가요.\" 여유롭게 비웃어주고 속으로 전쟁을 선포한다.";
+            database[12].a2 = "어이없지만 포커페이스 장착. 차갑고 단호하게 무시 멘트를 박아 기선을 제압하고 자리를 뜬다.";
+        } else {
+            database[11].q = "역대급 비주얼의 메기녀가 등장하자마자 내가 호감 갖고 있던 남자 출연자를 데리고 1:1 대화를 하러 가버렸다. 이때 나의 대처는?";
+            database[11].a1 = "뺏길 수 없다. 다른 출연자들과 적극 교류해 질투 유발을 하거나, 기회를 봐서 그 남자에게 다시 매섭게 직진한다.";
+            database[11].a2 = "멀리서 둘의 분위기를 조용히 살핀다. 둘이 잘 통하는지 파악한 뒤 텐트 안에서 혼자 무겁게 생각에 잠긴다.";
+            
+            database[12].q = "새로 온 메기녀가 나에게 다가와 '그 남자 양보해 줄 생각 없냐'며 은근슬쩍 여우 같은 도발을 던진다면?";
+            database[12].a1 = "\"마음은 뺏는 사람이 임자죠? 화이팅 해보세요.\" 똑같이 웃으며 받아치고 속으로 칼을 간다.";
+            database[12].a2 = "상종할 가치를 못 느낌. 대꾸도 안 하거나 차갑게 눈빛으로 컷한 뒤 내 페이스대로 무뚝뚝하게 유지한다.";
+        }
+
+        step = 0;
+        score = { E:0, I:0, S:0, N:0, T:0, F:0, J:0, P:0 };
+        render();
+    }
+
+    function render() {
+        if(step >= database.length) {
+            calculateResult();
+            return;
+        }
+        document.getElementById('bar').style.width = ((step / database.length) * 100) + '%';
+        const item = database[step];
+        
+        document.getElementById('stage-badge').innerText = item.stage;
+        document.getElementById('question-text').innerText = item.q;
+        document.getElementById('opt-a').innerText = item.a1;
+        document.getElementById('opt-b').innerText = item.a2;
+        
+        document.getElementById('img-a').src = item.img1;
+        document.getElementById('img-b').src = item.img2;
+    }
+
+    function next(choice) {
+        const item = database[step];
+        const type = item.type;
+
+        if (type === "EI") { choice === 1 ? score.E++ : score.I++; }
+        else if (type === "SN") { choice === 1 ? score.S++ : score.N++; }
+        else if (type === "TF") { choice === 1 ? score.T++ : score.F++; }
+        else if (type === "JP") { choice === 1 ? score.J++ : score.P++; }
+
+        step++;
+        render();
+    }
+
+    function calculateResult() {
+        document.getElementById('view-quiz').classList.add('hidden');
+        document.getElementById('view-result').classList.remove('hidden');
+
+        let mbti = "";
+        mbti += (score.E >= score.I) ? "E" : "I";
+        mbti += (score.S >= score.N) ? "S" : "N";
+        mbti += (score.T >= score.F) ? "T" : "F";
+        mbti += (score.J >= score.P) ? "J" : "P";
+
+        const final = results[mbti] || results["ENFP"];
+        document.getElementById('res-mbti').innerText = mbti;
+        document.getElementById('res-title').innerText = final.title;
+        document.getElementById('res-features').innerText = final.features;
+        document.getElementById('res-improve').innerText = final.improve;
+
+        document.getElementById('cast-name-1').innerText = final.cast1;
+        document.getElementById('cast-img-1').src = final.img1;
+    }
+
+    function resetTest() {
+        document.getElementById('view-result').classList.add('hidden');
+        document.getElementById('view-start').classList.remove('hidden');
+    }
+</script>
+
+</body>
+</html>
